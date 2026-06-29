@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Detection & Number Plate Tracking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🚗 Vehicle Detection & Tracking System</h1>
+</header>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <h2>Live Camera</h2>
+
+        <img src="{{ url_for('video_feed') }}" id="video">
+
+    </div>
+
+    <div class="right-panel">
+
+        <h2>Search Vehicle</h2>
+
+        <form id="searchForm">
+
+            <input
+                type="text"
+                id="plate"
+                placeholder="Enter Number Plate">
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h3>Vehicle Details</h3>
+
+        <p><b>Status :</b> <span id="status">Waiting...</span></p>
+
+        <p><b>Detected Plate :</b>
+        <span id="detected">--</span></p>
+
+        <p><b>Vehicle Type :</b>
+        <span id="vehicle">--</span></p>
+
+        <p><b>Tracking ID :</b>
+        <span id="trackid">--</span></p>
+
+        <hr>
+
+        <h3>Matched Vehicle</h3>
+
+        <img id="snapshot"
+             src=""
+             width="300">
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
